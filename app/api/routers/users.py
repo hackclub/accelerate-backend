@@ -69,6 +69,19 @@ def get_user_id_by_email(email: str, db: Session = Depends(get_db)) -> dict:
         raise HTTPException(status_code=404, detail="User not found")
     return {"user_id": user.user_id}
 
+@router.get("/by-slack/{slack_id}")
+def get_user_id_by_slack(slack_id: str, db: Session = Depends(get_db)) -> dict:
+    """Lookup a user by their Slack ID and return their user_id.
+
+    Mirrors the by-email endpoint for consistency.
+    """
+    from app.models.user import User
+    user = db.query(User).filter(User.slack_id == slack_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    first_login = user.last_name == ""
+    return {"user_id": user.user_id, "first_login": first_login}
+
 
 @router.get("/{user_id}/exists")
 def check_user_exists(user_id: str, db: Session = Depends(get_db)) -> dict:
