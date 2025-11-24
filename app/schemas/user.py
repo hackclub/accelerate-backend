@@ -26,6 +26,13 @@ class UserUpdate(BaseModel):
     slack_id: str | None = Field(default=None, max_length=64)
     email: EmailStr | None = None
     is_admin: bool | None = None
+    address_line_1: str | None = None
+    address_line_2: str | None = None
+    city: str | None = None
+    state: str | None = None
+    country: str | None = None
+    post_code: str | None = None
+    birthday: datetime | None = None
 
 
 class UserRead(UserBase):
