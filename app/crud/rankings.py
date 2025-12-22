@@ -1,6 +1,8 @@
+import re
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.models.user import User
+from app.models.project import Project
 from app.schemas.ranking import RankingsResponse, SailorStanding, UserRankings
 
 NUM_CHALLENGES = 6
@@ -119,6 +121,13 @@ def calculate_series_rankings(db: Session) -> RankingsResponse:
     )
 
 
+def extract_github_username(code_url: str | None) -> str | None:
+    if not code_url:
+        return None
+    match = re.match(r"https?://github\.com/([^/]+)", code_url)
+    return match.group(1) if match else None
+
+
 def get_all_user_rankings(db: Session) -> list[UserRankings]:
     from sqlalchemy import or_
     
@@ -144,10 +153,10 @@ def get_all_user_rankings(db: Session) -> list[UserRankings]:
             all_positions[cn].get(user.user_id)
             for cn in range(1, NUM_CHALLENGES + 1)
         ]
+        project = db.query(Project).filter(Project.user_id == user.user_id, Project.code_url.isnot(None)).first()
+        github_username = extract_github_username(project.code_url if project else None)
         results.append(UserRankings(
-            user_id=user.user_id,
-            first_name=user.first_name,
-            last_name=user.last_name,
+            github_username=github_username,
             challenge_ranks=challenge_ranks,
             overall_rank=user.overall_rank,
         ))
@@ -165,10 +174,11 @@ def get_user_rankings(db: Session, user_id: str) -> UserRankings:
         positions, _ = calculate_race_positions(db, challenge_num)
         challenge_ranks.append(positions.get(user.user_id))
 
+    project = db.query(Project).filter(Project.user_id == user.user_id, Project.code_url.isnot(None)).first()
+    github_username = extract_github_username(project.code_url if project else None)
+
     return UserRankings(
-        user_id=user.user_id,
-        first_name=user.first_name,
-        last_name=user.last_name,
+        github_username=github_username,
         challenge_ranks=challenge_ranks,
         overall_rank=user.overall_rank,
     )

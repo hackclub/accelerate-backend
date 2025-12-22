@@ -19,9 +19,7 @@ class RankingsResponse(BaseModel):
 
 
 class UserRankings(BaseModel):
-    user_id: str
-    first_name: str
-    last_name: str
+    github_username: str | None
     challenge_ranks: list[int | None]
     overall_rank: int | None
     model_config = ConfigDict(from_attributes=True)
