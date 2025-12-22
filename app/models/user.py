@@ -1,6 +1,6 @@
 from datetime import datetime, date
 from uuid import uuid4
-from sqlalchemy import String, DateTime, func, Boolean, JSON
+from sqlalchemy import String, DateTime, func, Boolean, JSON, Float, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db import Base
 
@@ -24,5 +24,13 @@ class User(Base):
     dates_logged_in: Mapped[list[str] | None] = mapped_column(JSON, nullable=True, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    
+    challenge1score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    challenge2score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    challenge3score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    challenge4score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    challenge5score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    challenge6score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    overall_rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
     
     projects: Mapped[list["Project"]] = relationship("Project", back_populates="user", cascade="all, delete-orphan")

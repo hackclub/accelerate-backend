@@ -6,6 +6,7 @@ from app.api.routers.users import router as users_router
 from app.api.routers.projects import router as projects_router
 from app.api.routers.votes import router as votes_router
 from app.api.routers.reviews import router as reviews_router
+from app.api.routers.rankings import router as rankings_router
 from app.db import Base, engine, SessionLocal
 from app.models.project import Project
 from sqlalchemy import and_
@@ -53,6 +54,7 @@ app.include_router(users_router)
 app.include_router(projects_router)
 app.include_router(votes_router)
 app.include_router(reviews_router)
+app.include_router(rankings_router)
 
 
 @app.get("/")

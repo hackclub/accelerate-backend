@@ -18,6 +18,12 @@ class UserCreate(UserBase):
     country: str | None = None
     post_code: str | None = None
     birthday: datetime | None = None
+    challenge1score: float | None = None
+    challenge2score: float | None = None
+    challenge3score: float | None = None
+    challenge4score: float | None = None
+    challenge5score: float | None = None
+    challenge6score: float | None = None
 
 
 class UserUpdate(BaseModel):
@@ -33,6 +39,12 @@ class UserUpdate(BaseModel):
     country: str | None = None
     post_code: str | None = None
     birthday: datetime | None = None
+    challenge1score: float | None = None
+    challenge2score: float | None = None
+    challenge3score: float | None = None
+    challenge4score: float | None = None
+    challenge5score: float | None = None
+    challenge6score: float | None = None
 
 
 class UserRead(UserBase):
@@ -45,6 +57,16 @@ class UserRead(UserBase):
     post_code: str | None = None
     birthday: datetime | None = None
     dates_logged_in: list[str] | None = None
+    challenge1score: float | None = None
+    challenge2score: float | None = None
+    challenge3score: float | None = None
+    challenge4score: float | None = None
+    challenge5score: float | None = None
+    challenge6score: float | None = None
+    overall_rank: int | None = None
     created_at: datetime
     updated_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+
