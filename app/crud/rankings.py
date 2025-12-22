@@ -120,7 +120,18 @@ def calculate_series_rankings(db: Session) -> RankingsResponse:
 
 
 def get_all_user_rankings(db: Session) -> list[UserRankings]:
-    users = db.query(User).order_by(User.overall_rank.asc().nulls_last()).all()
+    from sqlalchemy import or_
+    
+    users = db.query(User).filter(
+        or_(
+            User.challenge1score.isnot(None),
+            User.challenge2score.isnot(None),
+            User.challenge3score.isnot(None),
+            User.challenge4score.isnot(None),
+            User.challenge5score.isnot(None),
+            User.challenge6score.isnot(None),
+        )
+    ).order_by(User.overall_rank.asc().nulls_last()).all()
     
     all_positions: dict[int, dict[str, int]] = {}
     for challenge_num in range(1, NUM_CHALLENGES + 1):
