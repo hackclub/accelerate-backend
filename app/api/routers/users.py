@@ -130,3 +130,6 @@ def get_login_stats(db: Session = Depends(get_db)) -> Dict[str, int]:
         current_date += timedelta(days=1)
     
     return stats
+
+
+
